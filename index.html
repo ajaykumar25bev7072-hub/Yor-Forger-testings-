@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOR FORGER — Deadly Grace, Forged in Silence</title>
+<meta name="description" content="A luxury editorial character study of Yor Forger, the Thorn Princess.">
+<meta name="theme-color" content="#09090b">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { obsidian: '#09090b', ivory: '#f4f4f0', crimson: '#991b1b', crimsonlite: '#dc2626' },
+        fontFamily: {
+          serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          sans:  ['Inter', 'sans-serif'],
+          mono:  ['"JetBrains Mono"', 'monospace']
+        }
+      }
+    }
+  };
+</script>
+
+<style>
+  /* ---------- base ---------- */
+  html { scrollbar-width: thin; scrollbar-color: #7f1d1d #09090b; }
+  ::selection { background: #dc2626; color: #f4f4f0; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #09090b; }
+  ::-webkit-scrollbar-thumb { background: #7f1d1d; }
+  ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  img { user-select: none; -webkit-user-drag: none; }
+
+  /* ---------- film grain ---------- */
+  .grain {
+    position: fixed; inset: 0; z-index: 110; pointer-events: none; opacity: .05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- custom cursor (fine pointers only — never renders on touch) ---------- */
+  #cursorDot, #cursorRing { position: fixed; top: 0; left: 0; z-index: 130; pointer-events: none; opacity: 0; }
+  #cursorDot { width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; background: #f4f4f0; border-radius: 50%; mix-blend-mode: difference; }
+  #cursorRing { width: 34px; height: 34px; margin: -17px 0 0 -17px; mix-blend-mode: difference; }
+  #cursorRing > span { position: absolute; inset: 0; border: 1px solid rgba(244,244,240,.75); border-radius: 50%;
+    transition: transform .4s cubic-bezier(.16,1,.3,1), background-color .4s; }
+  body.cursor-on #cursorRing > span { transform: scale(1.8); background: rgba(244,244,240,.07); }
+  @media (hover:hover) and (pointer:fine) { body.has-cursor, body.has-cursor a, body.has-cursor button, body.has-cursor .redact { cursor: none; } }
+  @media not ((hover:hover) and (pointer:fine)) { #cursorDot, #cursorRing { display: none !important; } }
+
+  /* ---------- typography treatments ---------- */
+  .text-outline { color: transparent; -webkit-text-stroke: 1px rgba(244,244,240,.72); }
+  .text-outline-dark { color: transparent; -webkit-text-stroke: 1px rgba(9,9,11,.4); }
+
+  /* ---------- header ---------- */
+  #siteHeader { color: #f4f4f0; transition: background-color .5s ease, color .5s ease, border-color .5s ease; }
+  #siteHeader.is-scrolled { background: rgba(9,9,11,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(244,244,240,.08); }
+  #siteHeader.is-light { color: #09090b; }
+  #siteHeader.is-light.is-scrolled { background: rgba(244,244,240,.82); border-bottom: 1px solid rgba(9,9,11,.1); }
+  .nav-link { position: relative; opacity: .7; transition: opacity .35s, color .35s; }
+  .nav-link:hover { opacity: 1; }
+  .nav-link::after { content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%; background: #dc2626;
+    transform: scaleX(0); transform-origin: right; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+  #menuBtn.open .menu-l1 { transform: translateY(4px) rotate(45deg); }
+  #menuBtn.open .menu-l2 { transform: translateY(-4px) rotate(-45deg); }
+
+  /* ---------- image frames: crimson fallback art ---------- */
+  .frame-fallback {
+    background-color: #0d0507;
+    background-image:
+      radial-gradient(ellipse 90% 70% at 78% 12%, rgba(153,27,27,.50), transparent 55%),
+      radial-gradient(ellipse 70% 60% at 12% 92%, rgba(220,38,38,.16), transparent 62%),
+      linear-gradient(155deg, #160609 0%, #240a0e 46%, #0a0507 100%);
+  }
+  /* Operative card: dramatic dark-crimson radial spotlight for the jumping cutout */
+  .frame-spotlight {
+    background-color: #0a0507;
+    background-image:
+      radial-gradient(ellipse 62% 52% at 50% 42%, rgba(153,27,27,.62), rgba(153,27,27,.22) 52%, transparent 74%),
+      radial-gradient(ellipse 90% 80% at 50% 118%, rgba(220,38,38,.12), transparent 60%),
+      linear-gradient(180deg, #120609 0%, #1c080c 55%, #0a0507 100%);
+  }
+  /* Civilian card: warm ivory editorial studio backdrop for the lookbook cutout */
+  .frame-studio {
+    background-color: #ecebe6;
+    background-image:
+      radial-gradient(ellipse 85% 70% at 50% 0%, rgba(255,255,255,.85), transparent 58%),
+      radial-gradient(ellipse 80% 55% at 50% 108%, rgba(9,9,11,.07), transparent 62%),
+      linear-gradient(180deg, #f1f0ea 0%, #ecebe6 58%, #e4e2da 100%);
+  }
+  .frame-studio::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: repeating-linear-gradient(115deg, rgba(9,9,11,.022) 0 1px, transparent 1px 13px); }
+  .frame-fallback::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: repeating-linear-gradient(115deg, rgba(244,244,240,.028) 0 1px, transparent 1px 13px); }
+  .slate-label { position: absolute; left: 14px; bottom: 12px; z-index: 1; pointer-events: none;
+    font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: .28em;
+    color: rgba(244,244,240,.42); text-transform: uppercase; }
+  .slate-label.on-light { color: rgba(9,9,11,.35); }
+  .frame-glyph { position: absolute; right: 4%; bottom: -10%; z-index: 1; pointer-events: none; user-select: none;
+    font-family: 'Cormorant Garamond', serif; font-style: italic; line-height: 1;
+    font-size: clamp(5rem, 13vw, 11rem); color: rgba(244,244,240,.055); }
+  .frame-glyph.on-light { color: rgba(9,9,11,.06); }
+
+  /* ---------- crimson shutter panels (pre-reveal curtain) ---------- */
+  .shutter { position: absolute; inset: 0; z-index: 30; pointer-events: none;
+    background: linear-gradient(160deg, #991b1b 0%, #7f1d1d 55%, #450a0a 100%);
+    transform: scaleY(0); transform-origin: top; }
+  .shutter::after { content: ""; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(115deg, rgba(244,244,240,.05) 0 1px, transparent 1px 13px); }
+
+  /* ---------- hero instruments ---------- */
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  .ring-spin { animation: spinSlow 90s linear infinite; }
+  .spin-slow { animation: spinSlow 18s linear infinite; }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    45% { transform: scaleY(1); transform-origin: top; }
+    55% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+  .scroll-line { display: block; animation: scrollLine 2s cubic-bezier(.65,0,.35,1) infinite; }
+
+  /* ---------- kinetic words ---------- */
+  .kw { will-change: transform; }
+
+  /* ---------- marquee ---------- */
+  .marquee-skew { will-change: transform; }
+  .marquee-track { display: flex; width: max-content; will-change: transform; animation: marquee 32s linear infinite; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .marquee-group { display: flex; align-items: center; gap: 3rem; padding-right: 3rem; }
+  @media (min-width: 768px) { .marquee-group { gap: 4.5rem; padding-right: 4.5rem; } }
+  .mq-item { font-family: 'Cormorant Garamond', serif; text-transform: uppercase; line-height: 1;
+    white-space: nowrap; font-size: clamp(2.6rem, 6vw, 5.2rem); }
+  .mq-dot { width: 10px; height: 10px; background: #f4f4f0; transform: rotate(45deg); flex-shrink: 0; }
+
+  /* ---------- philosophy pillars ---------- */
+  .pillar-marker { display: inline-block; width: 9px; height: 9px; background: #dc2626;
+    transform: scale(0); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  .pillar:hover .pillar-marker { transform: scale(1) rotate(45deg); }
+  .pillar-title { transition: transform .6s cubic-bezier(.16,1,.3,1); }
+  .pillar:hover .pillar-title { transform: translateX(10px); }
+
+  /* ---------- footer ---------- */
+  .fl { transition: color .45s ease; }
+  .fl:hover { color: #dc2626; }
+
+  /* ---------- interactive redacted dossier fields ---------- */
+  .redact { position: relative; display: inline-flex; align-items: center; padding: 0 .15em;
+    -webkit-tap-highlight-color: transparent; user-select: none; }
+  .redact-text { opacity: 0; transition: opacity .5s ease .25s; white-space: nowrap;
+    color: inherit; }
+  .redact-bar { position: absolute; inset: -1px -.15em; background: linear-gradient(100deg, #7f1d1d 0%, #991b1b 60%, #dc2626 100%);
+    transform-origin: right; transition: transform .65s cubic-bezier(.16,1,.3,1); pointer-events: none; }
+  .redact-bar::after { content: ""; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(115deg, rgba(244,244,240,.14) 0 1px, transparent 1px 7px); }
+  .redact-bar::before { content: ""; position: absolute; right: .28em; top: 50%; width: 4px; height: 4px;
+    transform: translateY(-50%) rotate(45deg); background: rgba(244,244,240,.75); }
+  .redact.revealed .redact-bar { transform: scaleX(0); transform-origin: left; }
+  .redact.revealed .redact-text { opacity: 1; }
+  .redact.revealed { color: #dc2626; }
+  .on-light-redact .redact-text { color: #7f1d1d; }
+  .redact-hint { margin-left: .45em; font-size: 7px; letter-spacing: .2em; color: rgba(244,244,240,.35);
+    text-transform: uppercase; transition: opacity .4s; }
+  .redact.revealed + .redact-hint, .redact.revealed .redact-hint { opacity: 0; }
+  .on-light-redact .redact-hint { color: rgba(9,9,11,.3); }
+</style>
+<noscript><style>#preloader{display:none}.redact-bar{display:none}.redact-text{opacity:1}</style></noscript>
+</head>
+
+<body class="bg-obsidian font-sans text-ivory antialiased">
+
+<!-- custom cursor + grain -->
+<div id="cursorDot" aria-hidden="true"></div>
+<div id="cursorRing" aria-hidden="true"><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============================================================
+     PRELOADER
+============================================================ -->
+<div id="preloader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-obsidian">
+  <div id="preInner" class="flex flex-col items-center">
+    <p class="mb-5 font-mono text-[9px] uppercase tracking-[0.45em] text-ivory/40">Garden Archive — Decrypting</p>
+    <p id="preCount" class="font-mono text-6xl md:text-7xl font-light text-ivory">000</p>
+    <p class="mt-4 font-mono text-[9px] uppercase tracking-[0.35em] text-crimsonlite">File Nº 007-YOR</p>
+  </div>
+  <div class="absolute inset-x-0 bottom-0 h-px bg-ivory/10">
+    <div id="preBar" class="h-full w-full origin-left bg-crimsonlite"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header id="siteHeader" class="fixed inset-x-0 top-0 z-50">
+  <nav class="flex items-center justify-between px-5 py-4 md:px-10 md:py-5" aria-label="Primary">
+    <a href="#top" class="flex items-baseline gap-3">
+      <span class="font-serif text-xl md:text-2xl tracking-wide">Yor Forger</span>
+      <span class="hidden font-mono text-[9px] tracking-[0.35em] opacity-50 sm:inline">Nº 007-YOR</span>
+    </a>
+    <div class="hidden items-center gap-10 font-mono text-[10px] uppercase tracking-[0.28em] md:flex">
+      <a class="nav-link" href="#identities">Identities</a>
+      <a class="nav-link" href="#philosophy">Philosophy</a>
+      <a class="nav-link" href="#gallery">Gallery</a>
+      <a class="nav-link" href="#dossier">Dossier</a>
+    </div>
+    <button id="menuBtn" class="relative -mr-2 flex h-10 w-10 flex-col items-center justify-center gap-[7px] md:hidden"
+            aria-label="Open menu">
+      <span class="menu-l1 block h-px w-6 bg-current transition-transform duration-300"></span>
+      <span class="menu-l2 block h-px w-6 bg-current transition-transform duration-300"></span>
+    </button>
+  </nav>
+</header>
+
+<!-- mobile menu overlay -->
+<div id="mobileMenu" class="invisible fixed inset-0 z-[70] flex flex-col bg-obsidian opacity-0">
+  <div class="flex items-center justify-between border-b border-ivory/10 px-5 py-4">
+    <span class="font-mono text-[9px] uppercase tracking-[0.35em] text-ivory/50">Garden Archive — 007-YOR</span>
+    <button id="menuClose" class="p-2 -mr-2 text-ivory" aria-label="Close menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M5 5l14 14M19 5L5 19"/>
+      </svg>
+    </button>
+  </div>
+  <nav class="flex flex-1 flex-col justify-center gap-1 px-6" aria-label="Mobile">
+    <a class="m-link flex items-baseline gap-5 border-b border-ivory/10 py-4" href="#identities">
+      <span class="font-mono text-[10px] text-crimsonlite">01</span><span class="font-serif text-5xl">Identities</span>
+    </a>
+    <a class="m-link flex items-baseline gap-5 border-b border-ivory/10 py-4" href="#philosophy">
+      <span class="font-mono text-[10px] text-crimsonlite">02</span><span class="font-serif text-5xl">Philosophy</span>
+    </a>
+    <a class="m-link flex items-baseline gap-5 border-b border-ivory/10 py-4" href="#gallery">
+      <span class="font-mono text-[10px] text-crimsonlite">03</span><span class="font-serif text-5xl">Gallery</span>
+    </a>
+    <a class="m-link flex items-baseline gap-5 py-4" href="#dossier">
+      <span class="font-mono text-[10px] text-crimsonlite">04</span><span class="font-serif text-5xl">Dossier</span>
+    </a>
+  </nav>
+  <p class="px-6 pb-8 font-mono text-[9px] uppercase tracking-[0.3em] text-ivory/35">Deadly grace — forged in silence</p>
+</div>
+
+<main>
+
+  <!-- ============================================================
+       PART 1 — EDITORIAL HERO (IMG 01: yor-stiletto-face.jpg)
+  ============================================================ -->
+  <section id="top" class="relative h-screen min-h-[600px] overflow-hidden bg-obsidian">
+    <div class="frame-fallback absolute inset-0">
+
+      <!-- rotating precision instrument (fallback art, hides behind a real photo) -->
+      <svg class="ring-spin pointer-events-none absolute -right-[6%] -top-[12%] z-[1] h-[75vmin] w-[75vmin] opacity-70"
+           viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="96" stroke="rgba(244,244,240,.10)" stroke-width="1"/>
+        <circle cx="100" cy="100" r="78" stroke="rgba(244,244,240,.06)" stroke-width="1"/>
+        <circle cx="100" cy="100" r="34" stroke="rgba(220,38,38,.35)" stroke-width="1" stroke-dasharray="3 7"/>
+        <g stroke="rgba(244,244,240,.14)" stroke-width="1">
+          <line x1="100" y1="2" x2="100" y2="14"/><line x1="100" y1="186" x2="100" y2="198"/>
+          <line x1="2" y1="100" x2="14" y2="100"/><line x1="186" y1="100" x2="198" y2="100"/>
+        </g>
+        <line x1="84" y1="100" x2="116" y2="100" stroke="rgba(220,38,38,.5)" stroke-width="1"/>
+        <line x1="100" y1="84" x2="100" y2="116" stroke="rgba(220,38,38,.5)" stroke-width="1"/>
+      </svg>
+      <span class="slate-label">IMG 01 — yor-stiletto-face.jpg</span>
+
+      <!-- IMAGE 1: Replace src with 'yor-stiletto-face.jpg' or paste image URL -->
+      <img id="heroImg" src="Episode_2-1.webp"
+
+           alt="Yor Forger — dramatic close-up holding the golden stiletto near her face"
+           class="absolute inset-0 z-[2] h-full w-full object-cover"
+           style="object-position: center 20%;">
+
+      <!-- legibility scrims -->
+      <div class="pointer-events-none absolute inset-0 z-[3]"
+           style="background:linear-gradient(to top, rgba(9,9,11,.9), rgba(9,9,11,0) 42%), linear-gradient(to bottom, rgba(9,9,11,.55), rgba(9,9,11,0) 28%);"></div>
+    </div>
+
+    <!-- hero content -->
+    <div class="hero-content relative z-10 flex h-full flex-col justify-between px-5 pb-7 pt-24 md:px-10 md:pb-9 md:pt-28">
+      <div class="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.3em] text-ivory/55 md:text-[10px]">
+        <span class="hero-fade">Garden Intelligence — File Nº 007-YOR</span>
+        <span class="hero-fade hidden md:block">Berlint · Ostanian Territory</span>
+      </div>
+
+      <div>
+        <h1 class="font-serif uppercase">
+          <span class="block overflow-hidden">
+            <span class="hero-reveal block text-[clamp(4.2rem,23vw,19rem)] leading-[0.8] tracking-[-0.01em]">Yor</span>
+          </span>
+          <span class="block overflow-hidden text-right">
+            <span class="hero-reveal text-outline block pr-1 text-[clamp(2.4rem,12vw,10.5rem)] italic leading-[0.95]">Forger</span>
+          </span>
+        </h1>
+        <div class="hero-fade mt-7 flex items-center gap-4 md:mt-9 md:gap-5">
+          <span class="h-px w-10 shrink-0 bg-crimsonlite md:w-16"></span>
+          <p class="font-serif text-lg italic text-ivory/90 md:text-2xl">Deadly Grace — Forged in Silence.</p>
+        </div>
+      </div>
+
+      <div class="flex items-end justify-between gap-6">
+        <div class="hero-fade flex items-center gap-4">
+          <span class="relative block h-12 w-px overflow-hidden bg-ivory/20">
+            <span class="scroll-line absolute inset-0 bg-crimsonlite"></span>
+          </span>
+          <span class="font-mono text-[9px] uppercase tracking-[0.4em] text-ivory/50">Scroll to decrypt</span>
+        </div>
+        <p class="hero-fade hidden text-right font-mono text-[9px] uppercase leading-relaxed tracking-[0.3em] text-ivory/40 sm:block">
+          Runtime 22:47 — Berlint, Ostania
+        </p>
+      </div>
+    </div>
+
+    <!-- vertical side annotation -->
+    <div class="pointer-events-none absolute right-6 top-1/2 z-10 hidden -translate-y-1/2 lg:block">
+      <p class="hero-fade font-mono text-[9px] uppercase tracking-[0.45em] text-ivory/40 [writing-mode:vertical-rl]">
+        Operative — Thorn Princess · Garden Division
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PART 2 — DUAL IDENTITY SHOWCASE
+  ============================================================ -->
+  <section id="identities" class="bg-ivory px-5 py-24 text-obsidian md:px-10 md:py-36">
+    <div class="mx-auto max-w-[1600px]">
+
+      <div class="flex items-end justify-between gap-8 border-b border-obsidian/15 pb-8 md:pb-10">
+        <div data-reveal>
+          <p class="mb-5 font-mono text-[10px] uppercase tracking-[0.35em] text-crimson">01 — Identities</p>
+          <h2 class="font-serif text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.98]">One Vow. <em class="italic">Two Lives.</em></h2>
+        </div>
+        <p class="hidden max-w-sm font-sans text-sm font-light leading-relaxed text-obsidian/60 lg:block" data-reveal>
+          By daylight, a soft-spoken clerk of Berlint City Hall who apologises to furniture.
+          By moonlight, the Garden's most efficient instrument. Neither life knows the other
+          exists — and both are perfectly, dangerously sincere.
+        </p>
+      </div>
+
+      <div class="mt-16 grid grid-cols-1 items-start gap-14 md:mt-24 md:grid-cols-2 md:gap-x-16 lg:gap-x-24">
+
+        <!-- CARD 1 — Civilian (IMG 02: yor-seated-cutout.png — ivory studio lookbook) -->
+        <article class="identity-card group" data-cursor>
+          <div class="card-frame frame-studio relative aspect-[3/4] overflow-hidden">
+            <span class="frame-glyph on-light">01</span>
+            <span class="slate-label on-light">IMG 02 — yor-seated-cutout.png</span>
+            <span class="absolute left-4 top-4 z-20 border border-obsidian/20 bg-ivory/70 px-3 py-2 font-mono text-[8px] uppercase tracking-[0.3em] text-obsidian/80 backdrop-blur-md">
+              Edition 01 — Civilian
+            </span>
+            <!-- IMAGE 2: Replace src with 'yor-seated-cutout.png' or paste image URL -->
+            <img src="Yor_Forger_Anime_10.webp"
+
+                 alt="Yor Forger seated in her civilian outfit — luxury lookbook studio cutout"
+                 class="relative z-[2] h-full w-full object-contain p-6 md:p-8 transition-transform duration-[1300ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]">
+            <span class="shutter"></span>
+          </div>
+          <div class="reveal-item mt-7 flex items-start justify-between gap-4">
+            <h3 class="font-serif text-3xl leading-[1.02] md:text-[2.6rem]">Berlint City Hall Edition</h3>
+            <svg class="mt-2 shrink-0 transition-transform duration-500 group-hover:translate-x-2" width="26" height="26"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M6 18 18 6M8 6h10v10"/>
+            </svg>
+          </div>
+          <p class="reveal-item mt-3 font-mono text-[10px] uppercase tracking-[0.28em] text-crimson">
+            Cover Identity: Devoted Wife &amp; Mother
+          </p>
+          <dl class="reveal-item mt-7 on-light-redact">
+            <div class="flex justify-between gap-6 border-t border-obsidian/15 py-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+              <dt class="text-obsidian/45">Occupation</dt><dd class="text-right">Clerk — Berlint City Hall</dd>
+            </div>
+            <div class="flex justify-between gap-6 border-t border-obsidian/15 py-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+              <dt class="text-obsidian/45">Domestic Role</dt><dd class="text-right">Wife &amp; Mother — Forger Household</dd>
+            </div>
+            <div class="flex justify-between gap-6 border-y border-obsidian/15 py-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+              <dt class="text-obsidian/45">Tells on Record</dt>
+              <dd class="text-right"><span class="redact" data-cursor><span class="redact-text">None — she is simply kind</span><span class="redact-bar"></span></span><span class="redact-hint">[ Decrypt ]</span></dd>
+            </div>
+          </dl>
+        </article>
+
+        <!-- CARD 2 — Operative (IMG 03: yor-jump-cutout.png — crimson spotlight) -->
+        <article class="identity-card group md:mt-32" data-cursor>
+          <div class="card-frame frame-spotlight relative aspect-[3/4] overflow-hidden">
+            <span class="frame-glyph">02</span>
+            <span class="slate-label">IMG 03 — yor-jump-cutout.png</span>
+            <span class="absolute left-4 top-4 z-20 border border-ivory/25 bg-obsidian/55 px-3 py-2 font-mono text-[8px] uppercase tracking-[0.3em] text-ivory/85 backdrop-blur-md">
+              Edition 02 — Operative
+            </span>
+            <!-- IMAGE 3: Replace src with 'yor-jump-cutout.png' or paste image URL -->
+            <img src="Yor_Forger_Anime_3.webp"
+
+                 alt="The Thorn Princess in full-body jumping pose, golden stilettos drawn"
+                 class="relative z-[2] h-full w-full object-contain p-6 md:p-8 transition-transform duration-[1300ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.05]">
+            <span class="shutter"></span>
+          </div>
+          <div class="reveal-item mt-7 flex items-start justify-between gap-4">
+            <h3 class="font-serif text-3xl leading-[1.02] md:text-[2.6rem]">Thorn Princess Edition</h3>
+            <svg class="mt-2 shrink-0 transition-transform duration-500 group-hover:translate-x-2" width="26" height="26"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M6 18 18 6M8 6h10v10"/>
+            </svg>
+          </div>
+          <p class="reveal-item mt-3 font-mono text-[10px] uppercase tracking-[0.28em] text-crimson">
+            Garden Operative: Code Name 007-YOR
+          </p>
+          <dl class="reveal-item mt-7">
+            <div class="flex justify-between gap-6 border-t border-obsidian/15 py-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+              <dt class="text-obsidian/45">Division</dt><dd class="text-right">The Garden — Direct Contracts</dd>
+            </div>
+            <div class="flex justify-between gap-6 border-t border-obsidian/15 py-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+              <dt class="text-obsidian/45">Loadout</dt><dd class="text-right">Golden Stilettos ×2 — Poison Resistant</dd>
+            </div>
+            <div class="flex justify-between gap-6 border-y border-obsidian/15 py-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+              <dt class="text-obsidian/45">Contracts Closed</dt>
+              <dd class="text-right"><span class="redact" data-cursor><span class="redact-text">147+ Confirmed Targets</span><span class="redact-bar"></span></span><span class="redact-hint">[ Decrypt ]</span></dd>
+            </div>
+          </dl>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PART 3 — KINETIC STACKED TYPOGRAPHY (pinned, scrubbed)
+       IMG 04: yor-poster.jpg — vertical poster, crimson ambient vignette
+  ============================================================ -->
+  <section id="awaken" class="relative" style="height:340vh" aria-label="A lethal grace awakens">
+    <div id="awakenStage" class="sticky top-0 h-screen overflow-hidden" style="background-color:#09090b">
+
+      <!-- crimson ambient glow behind the poster -->
+      <div class="pointer-events-none absolute left-1/2 top-1/2 z-[1] h-[80vh] w-[80vw] max-w-[900px] -translate-x-1/2 -translate-y-1/2"
+           style="background:radial-gradient(ellipse 55% 50% at 50% 50%, rgba(153,27,27,.55), rgba(153,27,27,.18) 45%, transparent 72%);"></div>
+
+      <!-- vertical crimson poster, centered -->
+      <figure class="frame-fallback absolute left-1/2 top-1/2 z-[2] aspect-[2/3] h-[min(62vh,560px)] w-auto max-w-[82vw] -translate-x-1/2 -translate-y-1/2 overflow-hidden border border-ivory/15 shadow-[0_0_120px_rgba(153,27,27,.35)]">
+        <span class="slate-label">IMG 04 — yor-poster.jpg</span>
+        <!-- IMAGE 4: Replace src with 'yor-poster.jpg' (vertical Season 3 poster) or paste image URL -->
+        <img id="awakenImg" src="SPY_x_FAMILY_Season_3_Yor_Forger_Character_Visual.webp"
+
+             alt="The Thorn Princess — vertical crimson Season 3 poster"
+             class="absolute inset-0 z-[2] h-full w-full object-cover"
+             style="object-position: center 20%;">
+        <div class="absolute inset-0 z-[3]" style="background:radial-gradient(ellipse 120% 100% at 50% 50%, rgba(9,9,11,0) 40%, rgba(9,9,11,.55) 100%);"></div>
+        <figcaption class="absolute left-4 top-4 z-20 font-mono text-[8px] uppercase tracking-[0.3em] text-ivory/70 md:text-[9px]">
+          Fig. 04 — The Awakening · Garden Archive
+        </figcaption>
+        <span class="absolute bottom-4 right-4 z-20 font-mono text-[8px] uppercase tracking-[0.3em] text-ivory/45 md:text-[9px]">
+          Restricted — Scale 1:1
+        </span>
+      </figure>
+
+      <!-- giant stacked words: odd lines from the left, even lines from the right -->
+      <div class="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center">
+        <div class="w-full overflow-hidden px-6">
+          <p class="kw kw-0 text-center font-mono text-[8px] uppercase tracking-[0.5em] text-ivory/55 md:text-[10px]">The Garden records her as</p>
+        </div>
+        <div class="w-full overflow-hidden px-6">
+          <p class="kw kw-1 text-center font-serif text-[6vw] italic leading-[1.15] text-ivory/85">A</p>
+        </div>
+        <div class="w-full overflow-hidden px-6">
+          <h3 class="kw kw-2 -ml-[3vw] text-center font-serif text-[11vw] uppercase leading-[0.92] text-outline">Lethal</h3>
+        </div>
+        <div class="w-full overflow-hidden px-6">
+          <h3 class="kw kw-3 ml-[4vw] text-center font-serif text-[11vw] uppercase leading-[0.92] text-ivory">Grace</h3>
+        </div>
+        <div class="w-full overflow-hidden px-6">
+          <h3 class="kw kw-4 text-center font-serif text-[9.5vw] italic uppercase leading-[1] text-ivory">Awakens<span class="not-italic text-crimsonlite">.</span></h3>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PART 4 — PHILOSOPHY PILLARS
+  ============================================================ -->
+  <section id="philosophy" class="bg-ivory px-5 py-24 text-obsidian md:px-10 md:py-36">
+    <div class="mx-auto max-w-[1600px]">
+
+      <div class="flex items-end justify-between gap-8 border-b border-obsidian/15 pb-8 md:pb-10">
+        <div data-reveal>
+          <p class="mb-5 font-mono text-[10px] uppercase tracking-[0.35em] text-crimson">02 — Philosophy</p>
+          <h2 class="font-serif text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.98]">Three Tenets of <em class="italic">the Thorn</em></h2>
+        </div>
+        <p class="hidden max-w-sm font-sans text-sm font-light leading-relaxed text-obsidian/60 lg:block" data-reveal>
+          What the Garden taught her — and what the family taught her back.
+        </p>
+      </div>
+
+      <div class="mt-6 md:mt-10">
+
+        <article class="pillar group relative grid grid-cols-12 gap-x-6 gap-y-5 py-12 md:py-16">
+          <div class="pillar-line absolute left-0 top-0 h-px w-full origin-left bg-obsidian/15"></div>
+          <p class="col-span-3 font-mono text-xl text-crimson md:col-span-1 md:text-2xl">.01</p>
+          <div class="col-span-9 md:col-span-6">
+            <h3 class="pillar-title flex items-center gap-4 font-serif text-3xl leading-[1.05] md:text-[2.9rem]">
+              <span class="pillar-marker shrink-0"></span>The &ldquo;Silent Rose&rdquo; Philosophy
+            </h3>
+            <p class="mt-3 font-mono text-[9px] uppercase tracking-[0.3em] text-crimson md:text-[10px]">Precision over brute noise</p>
+          </div>
+          <p class="col-span-12 max-w-md font-sans text-[13px] font-light leading-[1.85] text-obsidian/65 md:col-span-5 md:col-start-8 md:text-[15px]">
+            A rose never announces itself before it draws blood — it only asks for proximity.
+            Yor was never taught to fill a room with thunder; she was taught to remove the room's
+            need for a witness. One breath, one angle, one silent conclusion.
+          </p>
+        </article>
+
+        <article class="pillar group relative grid grid-cols-12 gap-x-6 gap-y-5 py-12 md:py-16">
+          <div class="pillar-line absolute left-0 top-0 h-px w-full origin-left bg-obsidian/15"></div>
+          <p class="col-span-3 font-mono text-xl text-crimson md:col-span-1 md:text-2xl">.02</p>
+          <div class="col-span-9 md:col-span-6">
+            <h3 class="pillar-title flex items-center gap-4 font-serif text-3xl leading-[1.05] md:text-[2.9rem]">
+              <span class="pillar-marker shrink-0"></span>Creating a New Class: Apex Assassin
+            </h3>
+            <p class="mt-3 font-mono text-[9px] uppercase tracking-[0.3em] text-crimson md:text-[10px]">Superhuman reflexes · Golden stilettos</p>
+          </div>
+          <p class="col-span-12 max-w-md font-sans text-[13px] font-light leading-[1.85] text-obsidian/65 md:col-span-5 md:col-start-8 md:text-[15px]">
+            Strength that bends a steel railing like a flower stem. Reflexes that answer a bullet's
+            question before it is asked. The Garden insists it never trained her at all — it simply
+            revealed her, then cast two stilettos in gold for a hand that has never once trembled.
+          </p>
+        </article>
+
+        <article class="pillar group relative grid grid-cols-12 gap-x-6 gap-y-5 py-12 md:py-16">
+          <div class="pillar-line absolute left-0 top-0 h-px w-full origin-left bg-obsidian/15"></div>
+          <p class="col-span-3 font-mono text-xl text-crimson md:col-span-1 md:text-2xl">.03</p>
+          <div class="col-span-9 md:col-span-6">
+            <h3 class="pillar-title flex items-center gap-4 font-serif text-3xl leading-[1.05] md:text-[2.9rem]">
+              <span class="pillar-marker shrink-0"></span>The Heart of a Mother, The Edge of a Blade
+            </h3>
+            <p class="mt-3 font-mono text-[9px] uppercase tracking-[0.3em] text-crimson md:text-[10px]">Dual-life balance</p>
+          </div>
+          <p class="col-span-12 max-w-md font-sans text-[13px] font-light leading-[1.85] text-obsidian/65 md:col-span-5 md:col-start-8 md:text-[15px]">
+            She irons Loid's shirts and packs Anya's lunch with the same hands that end bloodlines
+            before dessert. The contradiction was never her weakness — it is the entire assignment:
+            protect a borrowed family, carefully, until it becomes a real one.
+          </p>
+        </article>
+
+        <div class="h-px w-full bg-obsidian/15"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- infinite ticker -->
+  <section class="marquee overflow-hidden border-y border-ivory/15 bg-crimson py-6 md:py-8" aria-label="Ticker">
+    <div class="marquee-skew">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="mq-item">Silent Grace</span><span class="mq-dot"></span>
+          <span class="mq-item text-outline">Garden Operative</span><span class="mq-dot"></span>
+          <span class="mq-item">Thorn Princess</span><span class="mq-dot"></span>
+          <span class="mq-item text-outline">Berlint</span><span class="mq-dot"></span>
+          <span class="mq-item">Silent Grace</span><span class="mq-dot"></span>
+          <span class="mq-item text-outline">Garden Operative</span><span class="mq-dot"></span>
+          <span class="mq-item">Thorn Princess</span><span class="mq-dot"></span>
+          <span class="mq-item text-outline">Berlint</span><span class="mq-dot"></span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="mq-item">Silent Grace</span><span class="mq-dot"></span>
+          <span class="mq-item text-outline">Garden Operative</span><span class="mq-dot"></span>
+          <span class="mq-item">Thorn Princess</span><span class="mq-dot"></span>
+          <span class="mq-item text-outline">Berlint</span><span class="mq-dot"></span>
+          <span class="mq-item">Silent Grace</span><span class="mq-dot"></span>
+          <span class="mq-item text-outline">Garden Operative</span><span class="mq-dot"></span>
+          <span class="mq-item">Thorn Princess</span><span class="mq-dot"></span>
+          <span class="mq-item text-outline">Berlint</span><span class="mq-dot"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PART 5 — ASYMMETRIC GALLERY + QUOTE
+  ============================================================ -->
+  <section id="gallery" class="bg-obsidian px-5 py-24 md:px-10 md:py-36">
+    <div class="mx-auto max-w-[1600px]">
+
+      <div class="flex items-end justify-between gap-8 border-b border-ivory/15 pb-8 md:pb-10">
+        <div data-reveal>
+          <p class="mb-5 font-mono text-[10px] uppercase tracking-[0.35em] text-crimsonlite">03 — Gallery</p>
+          <h2 class="font-serif text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.98]">Studies in <em class="italic">Silence</em></h2>
+        </div>
+        <p class="hidden max-w-sm font-sans text-sm font-light leading-relaxed text-ivory/55 lg:block" data-reveal>
+          Three frames recovered from the Garden archive. Handle with reverence —
+          and from a respectful distance.
+        </p>
+      </div>
+
+      <div class="mt-16 grid grid-cols-12 gap-8 md:mt-24 md:gap-x-8">
+
+              <!-- FIG 05 (IMG 05: Yor_is_glad_she_married_Loid.webp) -->
+        <figure class="g-figure col-span-12 group md:col-span-5">
+          <div class="g-frame frame-fallback relative aspect-[3/4] overflow-hidden bg-zinc-900">
+            <span class="frame-glyph">05</span>
+            <span class="slate-label">IMG 05 — Yor_is_glad_she_married_Loid.webp</span>
+            <img src="Yor_is_glad_she_married_Loid.webp"
+                 alt="Yor blushing warmly at sunset"
+                 class="absolute -top-[17.5%] left-0 z-[2] h-[135%] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                 style="object-position: center 25%;">
+            <span class="shutter"></span>
+          </div>
+          <figcaption class="mt-5 flex items-baseline justify-between gap-4 border-b border-ivory/15 pb-3">
+            <span class="font-serif text-xl italic md:text-2xl">Warmth at Home</span>
+            <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-ivory/50">Fig. 05 — Between obligations</span>
+          </figcaption>
+        </figure>
+
+        <!-- FIG 06 (IMG 06: Episode_2-1.webp) -->
+        <figure class="g-figure col-span-12 group md:col-span-4 md:mt-24">
+          <div class="g-frame frame-fallback relative aspect-[3/4] overflow-hidden bg-zinc-900">
+            <span class="frame-glyph">06</span>
+            <span class="slate-label">IMG 06 — Episode_2-1.webp</span>
+            <img src="Episode_2-1.webp"
+                 alt="Close-up of Yor Forger holding her golden stiletto"
+                 class="absolute -top-[17.5%] left-0 z-[2] h-[135%] w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                 style="object-position: center 20%;">
+            <span class="shutter"></span>
+          </div>
+          <figcaption class="mt-5 flex items-baseline justify-between gap-4 border-b border-ivory/15 pb-3">
+            <span class="font-serif text-xl italic md:text-2xl">Stiletto Study</span>
+            <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-ivory/50">Fig. 06 — Gold, on crimson</span>
+          </figcaption>
+        </figure>
+
+                <!-- FIG 07 (IMG 07: Anya_on_a_mission_to_save_the_candy_store.webp) -->
+        <figure class="g-figure col-span-12 group md:col-span-3 md:mt-48">
+          <div class="g-frame frame-fallback relative aspect-[4/3] overflow-hidden bg-zinc-900">
+            <img src="Anya_on_a_mission_to_save_the_candy_store.webp"
+                 alt="The Forger family on an undercover street mission"
+                 class="absolute inset-0 z-[2] h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                 style="object-position: 45% 40%;">
+            <span class="shutter"></span>
+          </div>
+          <figcaption class="mt-5 flex items-baseline justify-between gap-4 border-b border-ivory/15 pb-3">
+            <span class="font-serif text-xl italic md:text-2xl">Undercover Family</span>
+            <span class="font-mono text-[9px] uppercase tracking-[0.22em] text-ivory/50">Fig. 07 — Covert operation</span>
+          </figcaption>
+        </figure>
+
+  
+
+      </div>
+    </div>
+  </section>
+
+  <!-- quote + signature -->
+  <section id="quote" class="relative overflow-hidden bg-obsidian px-5 py-28 md:px-10 md:py-44">
+    <span aria-hidden="true" class="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 select-none font-serif text-[16rem] leading-none text-crimsonlite/[0.07] md:left-[8%] md:translate-x-0 md:text-[24rem]">&ldquo;</span>
+    <figure class="relative mx-auto max-w-4xl text-center">
+      <blockquote class="font-serif text-[clamp(1.7rem,3.8vw,3.4rem)] italic leading-[1.25] text-ivory/90" data-reveal>
+        &ldquo;As long as this family keeps smiling at dinner, the world can call me whatever
+        it likes. Wife. Clerk. Monster. — I will answer to all of them.&rdquo;
+      </blockquote>
+      <!-- stylized signature, drawn on scroll -->
+      <svg id="sig" class="mx-auto mt-12 h-20 w-52 md:h-24 md:w-64" viewBox="0 0 220 100" fill="none"
+           stroke="#f4f4f0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M24 16 C 32 30, 40 42, 47 54"/>
+        <path d="M68 14 C 59 28, 52 42, 47 54 C 45 62, 44 70, 38 82"/>
+        <path d="M84 46 C 74 40, 62 48, 68 56 C 74 64, 90 62, 91 51 C 91.5 46, 88 43.5, 84 46"/>
+        <path d="M104 42 C 103 49, 103 56, 104 64 M104 46 C 108 42, 113 41, 118 44"/>
+        <path d="M14 86 C 60 98, 128 70, 204 80 C 212 81, 216 76, 211 73"/>
+      </svg>
+      <figcaption class="mt-6 font-mono text-[10px] uppercase tracking-[0.35em] text-ivory/50" data-reveal>
+        Yor Forger · The Thorn Princess — Garden Registry 007-YOR
+      </figcaption>
+    </figure>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     PART 6 — DOSSIER FOOTER
+============================================================ -->
+<footer id="dossier" class="relative overflow-hidden border-t border-ivory/10 bg-obsidian px-5 pb-8 pt-24 md:px-10 md:pt-32">
+  <div class="mx-auto max-w-[1600px]">
+
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
+      <div class="md:col-span-5" data-reveal>
+        <p class="mb-6 font-mono text-[10px] uppercase tracking-[0.35em] text-crimsonlite">04 — Dossier</p>
+        <p class="max-w-md font-serif text-3xl leading-[1.15] md:text-[2.6rem]">
+          Some files are kept in the dark for a reason. This one was kept there for
+          <em class="italic text-crimsonlite">beauty</em>.
+        </p>
+        <dl class="mt-10 max-w-md">
+          <div class="flex justify-between gap-6 border-t border-ivory/15 py-3 font-mono text-[9px] uppercase tracking-[0.2em]">
+            <dt class="text-ivory/40">Subject</dt>
+            <dd class="text-ivory/85"><span class="redact" data-cursor><span class="redact-text">Yor</span><span class="redact-bar"></span></span><span class="redact-hint">[ Decrypt ]</span> Forger</dd>
+          </div>
+          <div class="flex justify-between gap-6 border-t border-ivory/15 py-3 font-mono text-[9px] uppercase tracking-[0.2em]">
+            <dt class="text-ivory/40">Codename</dt><dd class="text-ivory/85">Thorn Princess</dd>
+          </div>
+          <div class="flex justify-between gap-6 border-t border-ivory/15 py-3 font-mono text-[9px] uppercase tracking-[0.2em]">
+            <dt class="text-ivory/40">Division</dt><dd class="text-ivory/85">The Garden</dd>
+          </div>
+          <div class="flex justify-between gap-6 border-t border-ivory/15 py-3 font-mono text-[9px] uppercase tracking-[0.2em]">
+            <dt class="text-ivory/40">Registry Nº</dt><dd class="text-ivory/85">007-YOR</dd>
+          </div>
+          <div class="flex justify-between gap-6 border-t border-ivory/15 py-3 font-mono text-[9px] uppercase tracking-[0.2em]">
+            <dt class="text-ivory/40">Status</dt><dd class="text-ivory/85">Active · Berlint</dd>
+          </div>
+          <div class="flex justify-between gap-6 border-t border-ivory/15 py-3 font-mono text-[9px] uppercase tracking-[0.2em]">
+            <dt class="text-ivory/40">Clearance</dt>
+            <dd class="text-right text-ivory/85"><span class="redact" data-cursor><span class="redact-text">Classified — Garden Director Only</span><span class="redact-bar"></span></span><span class="redact-hint">[ Decrypt ]</span></dd>
+          </div>
+          <div class="flex justify-between gap-6 border-y border-ivory/15 py-3 font-mono text-[9px] uppercase tracking-[0.2em]">
+            <dt class="text-ivory/40">Disposition</dt><dd class="text-right text-ivory/85">Devoted. Lethal. Smiling.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <nav class="md:col-span-3 md:col-start-7" data-reveal aria-label="Footer index">
+        <p class="mb-6 font-mono text-[10px] uppercase tracking-[0.35em] text-ivory/40">Index</p>
+        <div class="flex flex-col">
+          <a class="flex items-baseline gap-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.25em] text-ivory/60 transition-colors hover:text-ivory" href="#identities"><span class="text-crimsonlite">01</span>Identities</a>
+          <a class="flex items-baseline gap-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.25em] text-ivory/60 transition-colors hover:text-ivory" href="#philosophy"><span class="text-crimsonlite">02</span>Philosophy</a>
+          <a class="flex items-baseline gap-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.25em] text-ivory/60 transition-colors hover:text-ivory" href="#gallery"><span class="text-crimsonlite">03</span>Gallery</a>
+          <a class="flex items-baseline gap-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.25em] text-ivory/60 transition-colors hover:text-ivory" href="#dossier"><span class="text-crimsonlite">04</span>Dossier</a>
+        </div>
+      </nav>
+
+      <div class="flex md:col-span-4 md:justify-end md:item-start" data-reveal>
+        <a href="#top" data-cursor class="group relative inline-flex h-28 w-28 items-center justify-center text-ivory md:h-32 md:w-32" aria-label="Back to top">
+          <svg class="spin-slow absolute inset-0 h-full w-full text-ivory/50 transition-colors duration-500 group-hover:text-crimsonlite"
+               viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+            <defs><path id="topCircle" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
+            <text font-family="'JetBrains Mono', monospace" font-size="6.5" letter-spacing="2">
+              <textPath href="#topCircle">BACK TO TOP · BACK TO TOP · BACK TO TOP · </textPath>
+            </text>
+          </svg>
+          <svg class="relative h-6 w-6 transition-transform duration-500 group-hover:-translate-y-1" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- massive spread typography -->
+    <div id="footWord" class="mt-20 flex w-full select-none items-end justify-between font-serif uppercase leading-none text-ivory md:mt-28"
+         role="img" aria-label="Yor Forger">
+      <span class="overflow-hidden" aria-hidden="true"><span class="fl inline-block text-[clamp(3.2rem,12vw,12rem)]">Y</span></span>
+      <span class="overflow-hidden" aria-hidden="true"><span class="fl inline-block text-[clamp(3.2rem,12vw,12rem)]">O</span></span>
+      <span class="overflow-hidden" aria-hidden="true"><span class="fl inline-block text-[clamp(3.2rem,12vw,12rem)]">R</span></span>
+      <span class="w-[3vw] md:w-[6vw]" aria-hidden="true"></span>
+      <span class="overflow-hidden" aria-hidden="true"><span class="fl inline-block text-[clamp(3.2rem,12vw,12rem)]">F</span></span>
+      <span class="overflow-hidden" aria-hidden="true"><span class="fl inline-block text-[clamp(3.2rem,12vw,12rem)]">O</span></span>
+      <span class="overflow-hidden" aria-hidden="true"><span class="fl inline-block text-[clamp(3.2rem,12vw,12rem)]">R</span></span>
+      <span class="overflow-hidden" aria-hidden="true"><span class="fl inline-block text-[clamp(3.2rem,12vw,12rem)]">G</span></span>
+      <span class="overflow-hidden" aria-hidden="true"><span class="fl inline-block text-[clamp(3.2rem,12vw,12rem)]">E</span></span>
+      <span class="overflow-hidden" aria-hidden="true"><span class="fl inline-block text-[clamp(3.2rem,12vw,12rem)]">R</span></span>
+    </div>
+
+    <div class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-ivory/10 pt-6 font-mono text-[8px] uppercase tracking-[0.28em] text-ivory/35 md:mt-14 md:flex-row md:text-[9px]">
+      <span>© MMXXVI Garden Archive</span>
+      <span>An unofficial Spy × Family tribute — made with devotion</span>
+      <span>Berlint · Ostanian Territory</span>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ============================================================
+     LIBRARIES
+============================================================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const $  = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+
+  /* ---------- Lenis momentum scroll, driven by GSAP's ticker ---------- */
+  const lenis = new Lenis({ duration: 1.15, smoothWheel: true, autoRaf: false });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  /* ---------- initial states (preloader covers the viewport) ---------- */
+  lenis.stop();
+  gsap.set('#preBar', { scaleX: 0 });
+  gsap.set('.hero-reveal', { yPercent: 118 });
+  gsap.set('.hero-fade', { opacity: 0, y: 18 });
+  gsap.set('#heroImg', { scale: 1.15 });
+  gsap.set('#siteHeader', { y: -30, opacity: 0 });
+
+  /* ---------- preloader -> hero intro ---------- */
+  const counter = { v: 0 };
+  const boot = gsap.timeline();
+
+  boot
+    .to(counter, {
+      v: 100, duration: 1, ease: 'power1.inOut',
+      onUpdate: () => { $('#preCount').textContent = String(Math.round(counter.v)).padStart(3, '0'); }
+    })
+    .to('#preBar', { scaleX: 1, duration: 1, ease: 'power1.inOut' }, 0)
+    .to('#preInner', { opacity: 0, y: -26, duration: 0.4, ease: 'power2.in' }, '+=0.15')
+    .to('#preloader', { yPercent: -100, duration: 0.9, ease: 'power4.inOut' }, '<0.1')
+    .set('#preloader', { display: 'none' })
+    .add(() => lenis.start(), '-=0.4')
+    .to('#siteHeader', { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' }, '-=0.45')
+    .to('#heroImg', { scale: 1, duration: 2.4, ease: 'power2.out' }, '-=1.0')
+    .to('.hero-reveal', { yPercent: 0, duration: 1.25, ease: 'power4.out', stagger: 0.12 }, '-=2.1')
+    .to('.hero-fade', { opacity: 1, y: 0, duration: 1, ease: 'power3.out', stagger: 0.08 }, '-=0.9');
+
+  /* ---------- hero scrub exit ---------- */
+  gsap.to('#heroImg', {
+    yPercent: 14, ease: 'none',
+    scrollTrigger: { trigger: '#top', start: 'top top', end: 'bottom top', scrub: true }
+  });
+  gsap.to('.hero-content', {
+    yPercent: -12, opacity: 0, ease: 'none',
+    scrollTrigger: { trigger: '#top', start: 'top top', end: '78% top', scrub: true }
+  });
+
+  /* ---------- header states: glass on scroll, ink over ivory sections ---------- */
+  lenis.on('scroll', ({ scroll }) => {
+    $('#siteHeader').classList.toggle('is-scrolled', scroll > 60);
+  });
+  ['#identities', '#philosophy'].forEach((sel) => {
+    ScrollTrigger.create({
+      trigger: sel, start: 'top 70px', end: 'bottom 70px',
+      onToggle: (self) => $('#siteHeader').classList.toggle('is-light', self.isActive)
+    });
+  });
+
+  /* ---------- generic editorial reveals ---------- */
+  $$('[data-reveal]').forEach((el) => {
+    gsap.fromTo(el, { y: 54, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 1.15, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' }
+    });
+  });
+
+  /* ---------- UPGRADE 1: shutter reveals ----------
+     Crimson shutter curtain drops away first, then the frame wipes open
+     via clip-path inset(100% 0% 0% 0%) -> inset(0% 0% 0% 0%). */
+  function shutterReveal(frame, trigger) {
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: trigger, start: 'top 82%' }
+    });
+    tl.fromTo($('.shutter', frame),
+        { scaleY: 0, transformOrigin: 'bottom' },
+        { scaleY: 1, duration: 0.45, ease: 'power2.in' })
+      .to($('.shutter', frame),
+        { scaleY: 0, transformOrigin: 'top', duration: 0.55, ease: 'power3.inOut' })
+      .fromTo(frame,
+        { clipPath: 'inset(100% 0% 0% 0%)' },
+        { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'power4.out' },
+        0.35);
+    return tl;
+  }
+
+  /* identity cards: shutter + staggered internals */
+  $$('.identity-card').forEach((card) => {
+    shutterReveal($('.card-frame', card), card);
+    gsap.fromTo($$('.reveal-item', card), { y: 36, opacity: 0 }, {
+      y: 0, opacity: 1, duration: 1, ease: 'power3.out', stagger: 0.09,
+      scrollTrigger: { trigger: card, start: 'top 76%' }
+    });
+  });
+
+  /* gallery frames: shutter + staggered offsets for rhythm */
+  $$('.g-figure').forEach((fig, i) => {
+    const tl = shutterReveal($('.g-frame', fig), fig);
+    tl.timeScale(0.9);
+    if (i > 0) tl.scrollTrigger.refresh();
+  });
+
+  /* ---------- Part 3: pinned kinetic typography + obsidian -> crimson ---------- */
+  const kwTl = gsap.timeline({
+    scrollTrigger: { trigger: '#awaken', start: 'top top', end: 'bottom bottom', scrub: 0.6 }
+  });
+  kwTl
+    .fromTo('#awakenStage', { backgroundColor: '#09090b' }, { backgroundColor: '#991b1b', duration: 1, ease: 'none' }, 0)
+    .fromTo('#awakenImg', { yPercent: -8, scale: 1.15 }, { yPercent: 8, scale: 1.02, duration: 1, ease: 'none' }, 0)
+    .fromTo('.kw-0', { yPercent: 130 }, { yPercent: 0, duration: 0.18, ease: 'none' }, 0)
+    .fromTo('.kw-1', { xPercent: -130 }, { xPercent: 0, duration: 0.26, ease: 'none' }, 0.10)
+    .fromTo('.kw-2', { xPercent: 130 }, { xPercent: 0, duration: 0.26, ease: 'none' }, 0.32)
+    .fromTo('.kw-3', { xPercent: -130 }, { xPercent: 0, duration: 0.26, ease: 'none' }, 0.54)
+    .fromTo('.kw-4', { xPercent: 130 }, { xPercent: 0, duration: 0.26, ease: 'none' }, 0.74);
+
+  /* ---------- philosophy pillars: rise + hairline draw ---------- */
+  $$('.pillar').forEach((row) => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 85%' } });
+    tl.fromTo(row, { y: 64, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: 'power3.out' })
+      .fromTo($('.pillar-line', row), { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'power3.inOut' }, 0.1);
+  });
+
+  /* ---------- marquee: skew with scroll velocity ---------- */
+  const skewEl = $('.marquee-skew');
+  lenis.on('scroll', (e) => {
+    const v = gsap.utils.clamp(-9, 9, (e.velocity || 0) * 0.7);
+    gsap.to(skewEl, { skewX: -v, duration: 0.7, ease: 'power2.out', overwrite: 'auto' });
+  });
+
+  /* ---------- gallery: per-figure parallax speeds ---------- */
+  $$('.g-figure').forEach((fig) => {
+    const speed = parseFloat(fig.dataset.speed || 1);
+    const img = $('img', fig);
+    gsap.fromTo(img, { yPercent: -10 * speed }, {
+      yPercent: 10 * speed, ease: 'none',
+      scrollTrigger: { trigger: fig, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
+
+  /* ---------- UPGRADE 2: interactive redacted dossier decryption ----------
+     Hover or tap a redaction bar: it slides away and the classified
+     lore fades in beneath it. Works on mouse AND touch. */
+  $$('.redact').forEach((r) => {
+    const decrypt = () => {
+      r.classList.add('revealed');
+      gsap.fromTo(r, { scale: 1 }, { scale: 1.03, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.inOut' });
+    };
+    r.addEventListener('mouseenter', decrypt);
+    r.addEventListener('click', decrypt);
+    r.setAttribute('role', 'button');
+    r.setAttribute('tabindex', '0');
+    r.setAttribute('aria-label', 'Redacted field — activate to decrypt');
+    r.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); decrypt(); }
+    });
+  });
+
+  /* ---------- signature: stroke-draw on scroll ---------- */
+  $$('#sig path').forEach((p) => {
+    const L = p.getTotalLength();
+    gsap.set(p, { strokeDasharray: L, strokeDashoffset: L });
+  });
+  gsap.to('#sig path', {
+    strokeDashoffset: 0, duration: 1.5, ease: 'power2.inOut', stagger: 0.28,
+    scrollTrigger: { trigger: '#sig', start: 'top 82%' }
+  });
+
+  /* ---------- footer: letters rise, then hover to crimson ---------- */
+  gsap.set('.fl', { yPercent: 115 });
+  gsap.to('.fl', {
+    yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: 0.045,
+    scrollTrigger: { trigger: '#footWord', start: 'top 94%' }
+  });
+
+  /* ---------- mobile menu ---------- */
+  const menuTl = gsap.timeline({ paused: true })
+    .to('#mobileMenu', { autoAlpha: 1, duration: 0.45, ease: 'power2.out' })
+    .fromTo('.m-link', { y: 46, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.07 }, '-=0.15');
+
+  let menuOpen = false;
+  function setMenu(open) {
+    menuOpen = open;
+    $('#menuBtn').classList.toggle('open', open);
+    if (open) { menuTl.play(); lenis.stop(); }
+    else { menuTl.reverse(); lenis.start(); }
+  }
+  $('#menuBtn').addEventListener('click', () => setMenu(!menuOpen));
+  $('#menuClose').addEventListener('click', () => setMenu(false));
+  window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuOpen) setMenu(false); });
+
+  /* ---------- smooth anchors via Lenis ---------- */
+  $$('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length < 2) return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      if (menuOpen) setMenu(false);
+      lenis.scrollTo(target, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    });
+  });
+
+  /* ---------- UPGRADE 3: custom cursor strictly on fine pointers ----------
+     The dot/ring pair is created only inside a (hover:hover) and (pointer:fine)
+     matchMedia check, and a CSS rule hard-hides it on every other device —
+     so touch phones never see a stuck cursor. */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.body.classList.add('has-cursor');
+    const dot = $('#cursorDot'), ring = $('#cursorRing');
+    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, shown = false;
+    window.addEventListener('mousemove', (e) => {
+      x = e.clientX; y = e.clientY;
+      if (!shown) { shown = true; gsap.set([dot, ring], { opacity: 1 }); }
+      gsap.set(dot, { x, y });
+    });
+    gsap.ticker.add(() => {
+      rx += (x - rx) * 0.14; ry += (y - ry) * 0.14;
+      gsap.set(ring, { x: rx, y: ry });
+    });
+    $$('a, button, [data-cursor], .redact').forEach((el) => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-on'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-on'));
+    });
+  }
+
+  /* ---------- keep triggers honest after fonts/images settle ---------- */
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+})();
+</script>
+
+</body>
+</html>
